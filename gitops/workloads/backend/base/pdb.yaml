@@ -1,0 +1,13 @@
+# Voluntary disruptions (Karpenter spot drain, consolidation, node upgrades) may take down only
+# one replica at a time; the next eviction waits until the replacement is Ready.
+# Without it, a spot interruption evicted both replicas at once (game day 2, run day 2).
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: backend
+spec:
+  maxUnavailable: 1
+  unhealthyPodEvictionPolicy: AlwaysAllow # a crash-looping pod must not block node drains
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: backend
