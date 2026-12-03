@@ -61,9 +61,11 @@ spec:
           resources:
             requests:
               cpu: 100m
-              memory: 128Mi
-            limits:
               memory: 256Mi
+            limits:
+              # 2 gunicorn workers use ~225Mi idle (boto3, Anthropic SDK, OpenTelemetry);
+              # 256Mi was OOMKilled on the first DB + cache request (run day 2).
+              memory: 512Mi
           startupProbe:
             httpGet: { path: /healthz, port: http }
             periodSeconds: 2
