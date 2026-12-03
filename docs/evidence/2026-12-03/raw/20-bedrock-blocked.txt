@@ -1,0 +1,15 @@
+$ aws bedrock get-foundation-model-availability (Titan, Claude)
+---------------------------------------------------------------
+|               GetFoundationModelAvailability                |
++-----------+------------------+------------------------------+
+| agreement |  authorization   |            model             |
++-----------+------------------+------------------------------+
+|  AVAILABLE|  NOT_AUTHORIZED  |  amazon.titan-embed-text-v2  |
++-----------+------------------+------------------------------+
+------------------------------------------------------------------
+|                 GetFoundationModelAvailability                 |
++---------------+------------------+-----------------------------+
+|   agreement   |  authorization   |            model            |
++---------------+------------------+-----------------------------+
+|  NOT_AVAILABLE|  NOT_AUTHORIZED  |  anthropic.claude-opus-5-5  |
++---------------+------------------+-----------------------------+

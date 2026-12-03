@@ -1,0 +1,15 @@
+$ kubectl -n argocd get applications
+NAME                    SYNC STATUS   HEALTH STATUS
+backend-dev             Synced        Healthy
+edge-ingress            Synced        Healthy
+fluent-bit              Synced        Healthy
+istio-base              Synced        Healthy
+istio-cni               Synced        Healthy
+istio-ingress           Synced        Healthy
+istiod                  Synced        Healthy
+kube-prometheus-stack   Synced        Healthy
+kyverno                 Synced        Healthy
+observability           Synced        Healthy
+root-dev                OutOfSync     Healthy
+zero-trust              Synced        Healthy
+ztunnel                 Synced        Healthy

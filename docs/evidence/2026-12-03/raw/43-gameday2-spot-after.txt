@@ -1,0 +1,13 @@
+Game day 2, run 2 (AFTER fix: PDBs + zone spread DoNotSchedule + 2 gateway replicas)
+experiment EXP9sY4Pn5vQEg4xXt started 09:03:21; one tunnel per gateway pod
+tunnel 18091:       7 000    1493 200 
+tunnel 18092:    1402 000      98 200 
+5xx (real platform errors): 0
+timeline:
+09:03:11 nodes=[10-20-46-84.:Ready 10-20-51-7.a:Ready ] backend=[1/1:Running 1/1:Running ] gw=[1/1:Running 1/1:Running ]
+09:03:39 nodes=[10-20-46-84.:Ready 10-20-51-7.a:Ready ] backend=[1/1:Running 1/1:Terminating ] gw=[1/1:Running 0/1:Pending 0/1:Completed ]
+09:03:46 nodes=[10-20-46-84.:NotReady 10-20-51-7.a:Ready ] backend=[1/1:Running 0/1:Pending ] gw=[1/1:Running 0/1:Pending ]
+09:03:59 nodes=[10-20-25-103:NotReady 10-20-46-84.:NotReady 10-20-51-7.a:Ready ] backend=[1/1:Running 0/1:Pending ] gw=[1/1:Running 0/1:Pending ]
+09:04:06 nodes=[10-20-25-103:NotReady 10-20-46-84.:NotReady 10-20-51-7.a:Ready ] backend=[1/1:Running 0/1:ContainerCreating ] gw=[1/1:Running 0/1:ContainerCreating ]
+09:04:13 nodes=[10-20-25-103:Ready 10-20-51-7.a:Ready ] backend=[1/1:Running 0/1:Running ] gw=[1/1:Running 0/1:ContainerCreating ]
+09:04:19 nodes=[10-20-25-103:Ready 10-20-51-7.a:Ready ] backend=[1/1:Running 1/1:Running ] gw=[1/1:Running 1/1:Running ]

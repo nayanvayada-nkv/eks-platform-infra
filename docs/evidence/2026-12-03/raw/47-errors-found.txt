@@ -1,0 +1,29 @@
+1) Security Hub (shared/security apply)
+Error: waiting for Security Hub Standards Subscription (.../aws-foundational-security-best-practices/v/1.0.0) create: timeout while waiting for state to become 'READY, INCOMPLETE' (last state: 'PENDING', timeout: 3m0s)
+  -> polled: 06:42:44 PENDING, 06:43:15 PENDING, 06:43:46 READY  -> terraform untaint (no recreate)
+
+2) GuardDuty plan drift (shared/security plan)
+  # aws_guardduty_detector_feature.runtime will be updated in-place
+      - additional_configuration { name = "EC2_AGENT_MANAGEMENT"  status = "DISABLED" }
+      - additional_configuration { name = "ECS_FARGATE_AGENT_MANAGEMENT"  status = "DISABLED" }
+  -> declared both in code (PR #27) -> "No changes"
+
+3) CloudFront (dev/edge apply)
+Error: creating CloudFront Distribution: ... StatusCode: 403, AccessDenied: Your account must be verified before you can add new CloudFront resources. To verify your account, please contact AWS Support
+
+4) Argo CD stuck on an old revision (backend-dev)
+admission webhook "ivpol.validate.kyverno.svc-fail-finegrained-verify-image-signatures" denied the request: ... failed to get imagedata: GET .../manifests/sha256:845806...: MANIFEST_UNKNOWN: Requested image not found. Retrying attempt #9
+  -> kubectl -n argocd patch application backend-dev --type merge -p '{"status":{"operationState":{"phase":"Terminating"}}}'
+
+5) Backend OOMKilled
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+  kubectl top: backend-7bd9c5dd77-xcjjx   11m   224Mi   (limit 256Mi)  -> 256Mi request / 512Mi limit (PR #28)
+
+6) Bedrock (RAG /documents)
+botocore.errorfactory.ValidationException: An error occurred (ValidationException) when calling the InvokeModel operation: Operation not allowed
+  IAM simulate-principal-policy bedrock:InvokeModel -> allowed ; model authorizationStatus -> NOT_AUTHORIZED (account level)
+
+7) Kyverno app OutOfSync in root-dev (spec identical; Argo CD added pre-delete finalizers for the chart's cleanup hook)
+metadata.finalizers live= ['resources-finalizer.argocd.argoproj.io', 'pre-delete-finalizer.argocd.argoproj.io', 'pre-delete-finalizer.argocd.argoproj.io/cleanup'] want= ['resources-finalizer.argocd.argoproj.io']

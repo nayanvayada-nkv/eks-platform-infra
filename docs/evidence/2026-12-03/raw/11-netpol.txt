@@ -1,0 +1,9 @@
+$ kubectl get networkpolicy -A
+NAMESPACE   NAME                            POD-SELECTOR                                                                             AGE
+argocd      argocd-application-controller   app.kubernetes.io/instance=argocd,app.kubernetes.io/name=argocd-application-controller   141m
+argocd      argocd-redis                    app.kubernetes.io/instance=argocd,app.kubernetes.io/name=argocd-redis                    141m
+argocd      argocd-repo-server              app.kubernetes.io/instance=argocd,app.kubernetes.io/name=argocd-repo-server              141m
+argocd      argocd-server                   app.kubernetes.io/instance=argocd,app.kubernetes.io/name=argocd-server                   141m
+backend     backend-egress                  app.kubernetes.io/name in (backend,backend-migrate)                                      112m
+backend     backend-ingress                 app.kubernetes.io/name=backend                                                           112m
+backend     default-deny                    <none>                                                                                   112m

@@ -1,0 +1,11 @@
+$ terraform state list | wc -l per stack
+bootstrap                                13 resources
+environments/shared/supply-chain         6 resources
+environments/shared/security             26 resources
+environments/dev/network                 38 resources
+environments/dev/eks                     69 resources
+environments/dev/data                    22 resources
+environments/dev/edge                    12 resources
+environments/dev/observability           20 resources
+environments/dev/platform                7 resources
+environments/dev/chaos                   4 resources

@@ -1,0 +1,8 @@
+$ kubectl get validatingpolicies,imagevalidatingpolicies
+NAME                                                                AGE    READY
+validatingpolicy.policies.kyverno.io/require-namespace-guardrails   137m   true
+validatingpolicy.policies.kyverno.io/require-resources              137m   true
+validatingpolicy.policies.kyverno.io/restrict-image-registries      137m   true
+
+NAME                                                                AGE    READY
+imagevalidatingpolicy.policies.kyverno.io/verify-image-signatures   137m   true

@@ -1,0 +1,5 @@
+Game day 1: delete one backend pod while 450 requests run through the Istio ingress gateway
+killing backend-6d885bd967-5m6z7 at 07:44:32
+requests: 450, by status:
+    450 200
+replacement pod backend-6d885bd967-zkqrr: created 07:44:33Z, Ready 07:44:41Z  (8 s)

@@ -1,0 +1,16 @@
+Game day 5a: kubectl -n kyverno scale deploy kyverno-admission-controller --replicas=0   (admin switches Kyverno off)
+07:49:12 admission pods: 0; deploy spec replicas: 0
+$ kubectl get validatingwebhookconfiguration kyverno-resource-validating-webhook-cfg
+Error from server (NotFound): validatingwebhookconfigurations.admissionregistration.k8s.io "kyverno-resource-validating-webhook-cfg" not found
+$ kubectl -n backend run gd-x (signed image) --dry-run=server   ->  pod/gd-x created (server dry run)
+$ kubectl -n backend run gd-y (DOCKER HUB image) --dry-run=server ->  pod/gd-y created (server dry run)      <-- FAIL OPEN
+Reason: when its Deployment is deliberately scaled to 0, Kyverno removes its own webhooks.
+
+Game day 5b: Kyverno stays at 1 replica but is unreachable (deny-all NetworkPolicy)   (real outage)
+07:50:36 deny-all applied
+webhook cfg present: validatingwebhookconfiguration.admissionregistration.k8s.io/kyverno-resource-validating-webhook-cfg
+$ kubectl -n backend run gd-x (signed image) --dry-run=server
+Error from server (InternalError): Internal error occurred: failed calling webhook "vpol.validate.kyverno.svc-fail-7181befb": failed to call webhook: Post "https://kyverno-svc.kyverno.svc:443/vpol/...   <-- FAIL CLOSED
+running pods: 2, traffic: 200
+07:51:19 deny-all removed
+after restore -> pod/gd-x created (server dry run)

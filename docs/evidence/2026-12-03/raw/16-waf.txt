@@ -1,0 +1,6 @@
+$ aws wafv2 list-web-acls --scope CLOUDFRONT (us-east-1)
+---------------------------
+|       ListWebACLs       |
++-------------------------+
+|  eks-platform-dev-edge  |
++-------------------------+

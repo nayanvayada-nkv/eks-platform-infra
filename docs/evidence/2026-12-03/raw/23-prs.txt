@@ -1,0 +1,11 @@
+$ gh pr list --state merged --limit 10
+30	fix(resilience): PDBs and strict AZ spread for backend and ingress gateway	fix/run-day-2-spot-resilience	MERGED	2026-12-03T08:10:16Z
+29	feat(rag): onboard two demo tenants for the run-day-2 RAG test	feat/run-day-2-demo-tenants	MERGED	2026-12-03T07:42:05Z
+28	fix(backend): raise memory to 256Mi request / 512Mi limit	fix/run-day-2-backend-memory	MERGED	2026-12-03T07:39:43Z
+27	fix(security): declare GuardDuty EC2/ECS agent settings as DISABLED	fix/run-day-2-guardduty-drift	MERGED	2026-12-03T07:26:03Z
+26	deploy(backend): dev -> 3cc7165c9b6758f3e93a9e248e795a6cd74bb045	gitops/backend-dev	MERGED	2026-12-03T07:11:40Z
+25	docs+fix: run day 1 session log and teardown fixes	fix/run-day-1-teardown	MERGED	2026-11-28T10:35:34Z
+24	deploy(backend): dev -> dba9c5f5015bce5e379e60b366b61d1c6adf5470	gitops/backend-dev	MERGED	2026-11-28T08:09:56Z
+23	fix(ci): use Cosign v3.1.5 (installer's tested version)	fix/cosign-version	MERGED	2026-11-28T08:02:32Z
+22	fix(oidc): trust GitHub's immutable OIDC subject	fix/oidc-immutable-subject	MERGED	2026-11-28T07:58:22Z
+21	fix: issues found on the first real AWS run	fix/run-day-1	MERGED	2026-11-28T07:50:23Z
