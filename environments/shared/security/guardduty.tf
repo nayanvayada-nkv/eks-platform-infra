@@ -24,4 +24,16 @@ resource "aws_guardduty_detector_feature" "runtime" {
     name   = "EKS_ADDON_MANAGEMENT" # GuardDuty installs and updates its agent add-on
     status = var.guardduty_runtime_monitoring ? "ENABLED" : "DISABLED"
   }
+
+  # AWS adds these two to every Runtime Monitoring feature. We only run EKS, so they stay off;
+  # declaring them stops a permanent "update in-place" drift on every plan.
+  additional_configuration {
+    name   = "ECS_FARGATE_AGENT_MANAGEMENT"
+    status = "DISABLED"
+  }
+
+  additional_configuration {
+    name   = "EC2_AGENT_MANAGEMENT"
+    status = "DISABLED"
+  }
 }
