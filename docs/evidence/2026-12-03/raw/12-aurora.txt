@@ -1,0 +1,12 @@
+$ aws rds describe-db-clusters
+-----------------------------------
+|       DescribeDBClusters        |
++------------+--------------------+
+|  encrypted |  True              |
+|  engine    |  17.11             |
+|  iamAuth   |  True              |
+|  id        |  eks-platform-dev  |
+|  maxACU    |  2.0               |
+|  minACU    |  0.0               |
+|  status    |  available         |
++------------+--------------------+

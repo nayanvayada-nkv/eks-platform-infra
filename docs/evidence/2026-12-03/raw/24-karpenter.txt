@@ -1,0 +1,6 @@
+$ kubectl get nodepools,nodeclaims
+NAME                            NODECLASS   NODES   READY   AGE
+nodepool.karpenter.sh/default   default     1       True    141m
+
+NAME                                   TYPE         CAPACITY   ZONE          NODE                                          READY   AGE
+nodeclaim.karpenter.sh/default-lls2h   t8i.medium   spot       ap-south-1a   ip-10-20-25-103.ap-south-1.compute.internal   True    26m

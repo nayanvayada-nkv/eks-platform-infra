@@ -1,0 +1,10 @@
+$ kubectl apply --dry-run=server  (restricted-compliant pod, image from Docker Hub)
+Policy restrict-image-registries failed: images must come from 464243369696.dkr.ecr.ap-south-1.amazonaws.com/eks-platform/, got: docker.io/library/nginx@sha256:0000000000000000000000000000000000000000
+$ kubectl apply --dry-run=server  (our ECR image, but a tag instead of a digest)
+Policy verify-image-signatures failed: image 464243369696.dkr.ecr.ap-south-1.amazonaws.com/eks-platform/backend:latest does not have a digest
+$ kubectl apply --dry-run=server  (our ECR image, signed digest)
+pod/ok created (server dry run)
+$ kubectl create ns zt-test --dry-run=server  (namespace without the Pod Security label)
+Error from server: admission webhook "vpol.validate.kyverno.svc-fail-58c2448f" denied the request: Policy require-namespace-guardrails failed: namespace needs label pod-security.kubernetes.io/enforce=restricted
+$ kubectl -n backend run dh --image=docker.io/library/nginx:1.27 --dry-run=server  (unsafe pod)
+Error from server (Forbidden): pods "dh" is forbidden: violates PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "dh" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "dh" must set securityContext.capabilities.drop=["ALL"]), ...

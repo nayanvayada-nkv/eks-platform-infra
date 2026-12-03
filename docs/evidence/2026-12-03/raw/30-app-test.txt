@@ -1,0 +1,15 @@
+$ curl localhost:18085/readyz
+{"status":"ready"}
+
+$ curl -X POST localhost:18085/items -d '{"name":"evidence order"}'
+{"id":3,"name":"evidence order"}
+
+$ curl localhost:18085/items   # count, source, last item
+{"count": 3, "source": "database", "last": {"id": 3, "name": "evidence order"}}
+$ curl localhost:18085/items   # count, source, last item
+{"count": 3, "source": "cache", "last": {"id": 3, "name": "evidence order"}}
+$ curl localhost:18085/items   # count, source, last item
+{"count": 3, "source": "cache", "last": {"id": 3, "name": "evidence order"}}
+$ curl localhost:18085/ask   (no API key)
+{"error":"missing API key"}
+

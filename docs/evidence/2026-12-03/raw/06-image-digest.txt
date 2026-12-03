@@ -1,0 +1,2 @@
+$ kubectl -n backend get deploy backend -o jsonpath='{..image}'
+464243369696.dkr.ecr.ap-south-1.amazonaws.com/eks-platform/backend@sha256:95d57cdcf0aa4f7444fd96e57a3cae2ed1fbf227c8a2ec558696d83dbbd11e5e

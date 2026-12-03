@@ -1,0 +1,10 @@
+$ kubectl -n backend get pods,pdb,hpa -o wide
+NAME                           READY   STATUS    RESTARTS   AGE   IP             NODE                                          NOMINATED NODE   READINESS GATES
+pod/backend-7d49c69d94-s2zfd   1/1     Running   0          13m   10.20.61.73    ip-10-20-48-74.ap-south-1.compute.internal    <none>           <none>
+pod/backend-7d49c69d94-xd9zp   1/1     Running   0          25m   10.20.29.180   ip-10-20-25-103.ap-south-1.compute.internal   <none>           <none>
+
+NAME                                 MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/backend   N/A             1                 1                     77m
+
+NAME                                          REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/backend   Deployment/backend   cpu: 24%/70%   2         6         2          112m

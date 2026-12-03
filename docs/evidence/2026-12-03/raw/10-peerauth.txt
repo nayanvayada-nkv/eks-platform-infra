@@ -1,0 +1,6 @@
+$ kubectl get peerauthentication,authorizationpolicy -A
+NAMESPACE      NAME                                           MODE     AGE
+istio-system   peerauthentication.security.istio.io/default   STRICT   137m
+
+NAMESPACE   NAME                                            ACTION   AGE
+backend     authorizationpolicy.security.istio.io/backend   ALLOW    112m

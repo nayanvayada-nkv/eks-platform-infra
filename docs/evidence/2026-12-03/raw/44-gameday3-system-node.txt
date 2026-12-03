@@ -1,0 +1,19 @@
+Game day 3: FIS terminates one on-demand system node (experiment EXPuBaKHDPxuXD9kti, start 09:13:32)
+tunnel 18091:    1066 000     434 200 
+tunnel 18092:       1 000    1499 200 
+5xx: 0
+(tunnel 18091 died at 09:15:41 when Karpenter consolidated an under-used spot node and moved that gateway pod; the PDB allowed one move at a time)
+timeline:
+09:13:24 sys=[10-20-18-107:Ready 10-20-51-188:Ready ] not-ready=[kyverno/Completed ]
+09:13:48 sys=[10-20-18-107:Ready 10-20-51-188:NotReady ] not-ready=[argocd/Completed argocd/ContainerCreating istio-system/Completed istio-system/ContainerCreating kyverno/Completed kyverno/ContainerC
+09:13:56 sys=[10-20-18-107:Ready 10-20-51-188:NotReady ] not-ready=[argocd/Completed istio-system/Pending istio-system/Completed istio-system/ContainerCreating istio-system/Pending kube-system/Running
+09:14:04 sys=[10-20-18-107:Ready 10-20-51-188:NotReady ] not-ready=[argocd/Completed istio-system/Pending istio-system/Completed istio-system/Pending kube-system/Completed kube-system/Pending kube-sys
+09:14:27 sys=[10-20-18-107:Ready ] not-ready=[argocd/Completed istio-system/Pending istio-system/Completed istio-system/Pending kube-system/Completed kube-system/Pending kube-system/Completed kube-sys
+09:14:42 sys=[10-20-18-107:Ready 10-20-48-74.:NotReady ] not-ready=[argocd/Completed istio-system/ContainerCreating istio-system/Pending istio-system/Completed istio-system/Pending istio-system/Contai
+09:14:50 sys=[10-20-18-107:Ready 10-20-48-74.:NotReady ] not-ready=[argocd/Completed istio-system/ContainerCreating istio-system/Pending istio-system/Completed istio-system/Pending istio-system/Contai
+09:14:57 sys=[10-20-18-107:Ready 10-20-48-74.:Ready ] not-ready=[argocd/Completed istio-system/ContainerCreating istio-system/Pending istio-system/Completed istio-system/Pending istio-system/Container
+09:15:13 sys=[10-20-18-107:Ready 10-20-48-74.:Ready ] not-ready=[]
+09:15:51 sys=[10-20-18-107:Ready 10-20-48-74.:Ready ] not-ready=[kube-system/ContainerCreating kube-system/ContainerCreating ]
+09:15:59 sys=[10-20-18-107:Ready 10-20-48-74.:Ready ] not-ready=[istio-system/Pending istio-system/Pending kube-system/Pending kube-system/ContainerCreating kube-system/Pending kube-system/Pending ]
+09:16:13 sys=[10-20-18-107:Ready 10-20-48-74.:Ready ] not-ready=[istio-system/Pending istio-system/Pending kube-system/Pending kube-system/Pending kube-system/Pending ]
+09:17:15 sys=[10-20-18-107:Ready 10-20-48-74.:Ready ] not-ready=[]

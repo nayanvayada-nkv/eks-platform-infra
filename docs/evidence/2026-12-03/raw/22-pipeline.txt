@@ -1,0 +1,15 @@
+$ gh run view 47055600556
+
+✓ main backend-image · 47055600556
+Triggered via workflow_dispatch about 2 hours ago
+
+JOBS
+✓ test in 23s (ID 144078046068)
+✓ build-scan-publish in 2m19s (ID 144078235581)
+
+ARTIFACTS
+nayanvayada-nkv~eks-platform-infra~OL4507.dockerbuild
+backend-sbom.spdx.json
+
+For more information about a job, try: gh run view --job=<job-id>
+View this run on GitHub: https://github.com/nayanvayada-nkv/eks-platform-infra/actions/runs/47055600556

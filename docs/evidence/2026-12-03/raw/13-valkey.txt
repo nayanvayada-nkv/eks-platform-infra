@@ -1,0 +1,11 @@
+$ aws elasticache describe-serverless-caches
+-----------------------------------------
+|       DescribeServerlessCaches        |
++------------+--------------------------+
+|  engine    |  valkey                  |
+|  kms       |  True                    |
+|  name      |  eks-platform-dev        |
+|  status    |  available               |
+|  userGroup |  eks-platform-dev-users  |
+|  version   |  8.1                     |
++------------+--------------------------+

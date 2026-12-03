@@ -1,0 +1,10 @@
+dev_chaos: Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+dev_data: Apply complete! Resources: 22 added, 0 changed, 0 destroyed.
+dev_eks: Apply complete! Resources: 50 added, 0 changed, 0 destroyed.
+dev_network: Apply complete! Resources: 35 added, 0 changed, 0 destroyed.
+dev_observability: Apply complete! Resources: 20 added, 0 changed, 0 destroyed.
+dev_platform: Apply complete! Resources: 7 added, 0 changed, 0 destroyed.
+shared_supply-chain: Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+bootstrap: Apply complete! Resources: 13 added, 0 changed, 0 destroyed.
+dev_edge: 12 of 13 created; CloudFront AccessDenied (account verification)
+shared_security: 26 added (Security Hub standard timed out at 3 min, became READY at 06:43:46, untainted)

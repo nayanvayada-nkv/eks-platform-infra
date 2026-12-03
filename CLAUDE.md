@@ -41,9 +41,13 @@ Target architecture: `docs/architecture.webp`, mapped box by box in `docs/archit
 - **Be honest about status.** First real AWS run on 28 Nov 2026 (`docs/sessions/2026-11-28-run-day-1.md`):
   Phases 0-4 proven live (signed deploy, unsigned image refused, app serving from Aurora/Valkey with IAM
   logins); Phases 5-6 partly (security stack, WAF, AMP up; CloudFront blocked pending AWS account
-  verification; Managed Grafana unavailable in Mumbai). Phases 7-9 and the FDE eval are code only, not
-  yet run. At the end of the day every stack, bootstrap included, was destroyed at the owner's request
+  verification; Managed Grafana unavailable in Mumbai). Run day 2 on 3 Dec 2026
+  (`docs/sessions/2026-12-03-run-day-2.md`, proof report `docs/evidence/out/`): Phases 0-6 rebuilt and proven
+  again; Phase 8 game day scenarios 1, 2, 3, 5, 8 run (spot outage found and fixed with PDBs). Still blocked by
+  account verification: CloudFront, Bedrock (so RAG), and the load test. DR drill, FDE eval: code only.
+  After each run day every stack, bootstrap included, was destroyed at the owner's request
   (account empty of this project). Never claim more than this.
+- University submission documents (Amity) are kept OUT of this public repo (originality checks scan GitHub).
 - Never apply, destroy or call AWS without the user's explicit OK for that step (cost).
 
 ## Bash rules

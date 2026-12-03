@@ -1,0 +1,5 @@
+$ kubectl get nodes -L karpenter.sh/capacity-type,topology.kubernetes.io/zone,node.kubernetes.io/instance-type
+NAME                                          STATUS   ROLES    AGE    VERSION               CAPACITY-TYPE   ZONE          INSTANCE-TYPE
+ip-10-20-18-107.ap-south-1.compute.internal   Ready    <none>   151m   v1.36.5-eks-9adbfea                   ap-south-1a   t3.medium
+ip-10-20-25-103.ap-south-1.compute.internal   Ready    <none>   25m    v1.36.5-eks-9adbfea   spot            ap-south-1a   t8i.medium
+ip-10-20-48-74.ap-south-1.compute.internal    Ready    <none>   14m    v1.36.5-eks-9adbfea                   ap-south-1c   t3.medium
