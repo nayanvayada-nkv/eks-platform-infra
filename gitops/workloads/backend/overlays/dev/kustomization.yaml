@@ -11,6 +11,6 @@ resources:
 # CI (backend-image workflow) rewrites this block with the signed ECR digest
 # and opens a pull request. Until the first build, pods cannot pull this placeholder.
 images:
-- digest: sha256:845806222517b2da74b0b54e8f72bfb8eba4a4e9feec36153bd4dbb7f2fedf3c
+- digest: sha256:95d57cdcf0aa4f7444fd96e57a3cae2ed1fbf227c8a2ec558696d83dbbd11e5e
   name: backend
   newName: 464243369696.dkr.ecr.ap-south-1.amazonaws.com/eks-platform/backend
