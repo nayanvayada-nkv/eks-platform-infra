@@ -14,4 +14,7 @@ metadata:
     argocd.argoproj.io/sync-wave: "-2" # before the db-migrate job
 data:
   tenants.json: |
-    []
+    [
+      {"id": "quickcart", "name": "QuickCart (demo)", "apiKeySha256": "1bfb4bfb7f588a1f6ad308083a34bd34fa25abd12be0eb77880d9e3c3647bc02"},
+      {"id": "other-shop", "name": "Other Shop (isolation test)", "apiKeySha256": "01f8afd81cab489f43d59e7f22e9604706440a875e441371166fa00dd422d0e3"}
+    ]
